@@ -1,0 +1,161 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyMNneYmoCCfUWmoyBBbDssT",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/kbedrach-rgb/DZZ/blob/main/doubly_linked_list_ipynb_\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "spisoc = [1,2,3,4,5]\n",
+        "\n",
+        "for i in range(0, len(spisoc)- 1,2):\n",
+        "  spisoc[i], spisoc[i+1] = spisoc[i+1],spisoc[i]\n",
+        "\n",
+        "print(spisoc)"
+      ],
+      "metadata": {
+        "id": "OpSfobFIIoVe"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "spisoc = [1,2,3,4,5]\n",
+        "n = 1\n",
+        "\n",
+        "right =  spisoc[-n:] + spisoc[:-n]\n",
+        "\n",
+        "print(right)"
+      ],
+      "metadata": {
+        "id": "tCBTvU-BIp7l"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "spisoc = [1,2,2,3,3,3]\n",
+        "\n",
+        "spisoc_min = min(spisoc,key=spisoc.count)\n",
+        "\n",
+        "print(spisoc_min)"
+      ],
+      "metadata": {
+        "id": "eYgbKYLAIsMu"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "spisoc = [1,2,2,3,3,3]\n",
+        "\n",
+        "spisoc_max = max(spisoc,key=spisoc.count)\n",
+        "\n",
+        "print(spisoc_max)"
+      ],
+      "metadata": {
+        "id": "uxH0N3p5IuBa"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "spisoc = [5,3,1,2,5,4]\n",
+        "\n",
+        "median = min(spisoc, key=lambda x: sum(abs(x - y) for y in spisoc))\n",
+        "\n",
+        "print(median)"
+      ],
+      "metadata": {
+        "id": "YpEsSaXkIvxd"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "with open(\"input.txt\", \"r\") as file:\n",
+        "    numbers = list(map(float, file.readline().split()))\n",
+        "    operation = file.readline().strip()\n",
+        "\n",
+        "result = numbers[0]\n",
+        "\n",
+        "for number in numbers[1:]:\n",
+        "    if operation == \"+\":\n",
+        "        result += number\n",
+        "    elif operation == \"-\":\n",
+        "        result -= number\n",
+        "    elif operation == \"*\":\n",
+        "        result *= number\n",
+        "    elif operation == \"/\":\n",
+        "        result /= number\n",
+        "\n",
+        "with open(\"output.txt\", \"w\") as file:\n",
+        "    file.write(str(result))"
+      ],
+      "metadata": {
+        "id": "qZX9okgqIyLZ"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "n = int(input())\n",
+        "\n",
+        "is_prime = [True] * (n + 1)\n",
+        "is_prime[0] = False\n",
+        "\n",
+        "if n >= 1:\n",
+        "    is_prime[1] = False\n",
+        "\n",
+        "for i in range(2, int(n ** 0.5) + 1):\n",
+        "    if is_prime[i]:\n",
+        "        for j in range(i * i, n + 1, i):\n",
+        "            is_prime[j] = False\n",
+        "\n",
+        "for i in range(2, n + 1):\n",
+        "    if is_prime[i]:\n",
+        "        print(i, end=\" \")"
+      ],
+      "metadata": {
+        "id": "m3_RQX7yI1RI"
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ]
+}
